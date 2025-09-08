@@ -201,7 +201,8 @@ def project_ui(id_to_name, mo, name_to_id, projects, query_params):
         label="Project:",
         value=id_to_name(projects, query_params.get("project")),
         options=name_to_id(projects),
-        on_change=lambda i: query_params.set("project", i)
+        on_change=lambda i: query_params.set("project", i),
+        searchable=True
     )
     project_ui
     return (project_ui,)
@@ -230,7 +231,8 @@ def dataset_ui(datasets, id_to_name, mo, name_to_id, query_params):
         label="Dataset:",
         value=id_to_name(datasets, query_params.get("dataset")),
         options=name_to_id(datasets),
-        on_change=lambda i: query_params.set("dataset", i)
+        on_change=lambda i: query_params.set("dataset", i),
+        searchable=True
     )
     dataset_ui
     return (dataset_ui,)
@@ -360,7 +362,8 @@ def select_bed(filter_files, mo, select_bed_source):
     select_bed_cirro = mo.ui.dropdown(
         label="Select BED file:",
         options=bed_files if len(bed_files) > 0 else ["No BED Files Found"],
-        value=pick_default_bed(bed_files)
+        value=pick_default_bed(bed_files),
+        searchable=True
     )
     select_bed_cirro
     return (select_bed_cirro,)
