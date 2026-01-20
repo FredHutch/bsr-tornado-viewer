@@ -8,6 +8,8 @@ services:
       restart_policy:
         condition: on-failure
       labels:
+        - "org.fredhutch.app.owner=fwu@fredhutch.org"
+        - "org.fredhutch.github.repo=bsr-tornado-viewer"
         - "traefik.enable=true"
         - "traefik.http.routers.bsr-tornado-viewer.rule=Host(`bsr-tornado-viewer.fredhutch.org`)"
         - "traefik.http.routers.bsr-tornado-viewer-secured.rule=Host(`bsr-tornado-viewer.fredhutch.org`)"
