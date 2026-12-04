@@ -1,5 +1,5 @@
 cirro>=1.2.15
 pandas
 plotly
-marimo
+marimo>=0.26.1
 urllib3
