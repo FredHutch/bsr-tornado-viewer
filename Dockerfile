@@ -4,7 +4,7 @@ FROM ghcr.io/astral-sh/uv:0.7.19-debian
 WORKDIR /app
 COPY . /app
 # Install dependencies using uv
-RUN uv sync --locked
+RUN uv sync
 
 # Expose the port that the app runs on
 EXPOSE 8000
